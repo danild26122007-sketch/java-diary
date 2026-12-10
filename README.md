@@ -14,11 +14,6 @@ A **Diary** for tracking daily tasks with tracking the time spent
 From the project folder:
 
 ```
-javac -encoding UTF-8 DiaryEntry.java DiaryEntryManager.java
-java DiaryEntryManager
-```
-
-```
 mvn compile
 java -cp target/classes DiaryEntryManager
 ```
