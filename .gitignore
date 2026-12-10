@@ -1,3 +1,4 @@
 diary.txt
 *.class
 bin/
+target/
