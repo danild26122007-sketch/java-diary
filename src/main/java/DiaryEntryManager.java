@@ -29,7 +29,7 @@ public class DiaryEntryManager {
         System.out.print("Enter time in minutes: ");
         int minutes = sc.nextInt();
         sc.nextLine();
-        System.out.println("Enter the text of the entry: ");
+        System.out.print("Enter the text of the entry: ");
         String text = sc.nextLine();
 
         if (text.isBlank()) {
