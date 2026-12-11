@@ -70,12 +70,11 @@ public class DiaryEntryManagerTest {
         DiaryEntryManager.saveDiaryEntrysToFile(entries, file);
 
         
-        ArrayList<DiaryEntry> loaded = DiaryEntryManager.loadDiaryEntrys(file);
-
+        ArrayList<DiaryEntry> loaded = DiaryEntryManager.loadDiaryEntrys(file); 
         assertEquals(entries.size(), loaded.size());
         for (int i = 0; i < entries.size(); i++) {
             DiaryEntry originalDiary = entries.get(i);
-            DiaryEntry loadedDiary = entries.get(i);
+            DiaryEntry loadedDiary = loaded.get(i);
 
             assertEquals(originalDiary.getId(), loadedDiary.getId());
             assertEquals(originalDiary.getDate(), loadedDiary.getDate());
