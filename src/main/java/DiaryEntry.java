@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.util.Objects;
 
 public class DiaryEntry {
 
@@ -41,4 +42,19 @@ public class DiaryEntry {
     public String toFileLine() {
         return id + ";" +  date + ";" + minutes + ";" + text;
     }
+
+    @Override
+    public boolean equals(Object o){
+        if(this == o) return true;
+        if(o == null || getClass() != o.getClass()) return false;
+        DiaryEntry other = (DiaryEntry) o;
+        return id == other.id && date.equals(other.date) && minutes == other.minutes && text.equals(other.text);
+    }
+
+    @Override
+    public int hashCode(){
+       return Objects.hash(id, date, minutes, text);
+    }
+
+   
 }

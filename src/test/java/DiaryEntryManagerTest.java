@@ -1,11 +1,14 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.nio.file.Path;
+import java.util.HashSet;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+
 
 public class DiaryEntryManagerTest {
 
@@ -68,18 +71,32 @@ public class DiaryEntryManagerTest {
         entries.add(new DiaryEntry(4, LocalDate.of(2025, 11, 5), 34, "second"));
 
         DiaryEntryManager.saveDiaryEntrysToFile(entries, file);
-
+        //entries.add(new DiaryEntry(5, LocalDate.of(2024, 10, 5), 34, "third"));
         
         ArrayList<DiaryEntry> loaded = DiaryEntryManager.loadDiaryEntrys(file); 
         assertEquals(entries.size(), loaded.size());
-        for (int i = 0; i < entries.size(); i++) {
-            DiaryEntry originalDiary = entries.get(i);
+        assertEquals(entries, loaded);
+        /* for (int i = 0; i < entries.size(); i++) {
+             DiaryEntry originalDiary = entries.get(i);
             DiaryEntry loadedDiary = loaded.get(i);
 
             assertEquals(originalDiary.getId(), loadedDiary.getId());
             assertEquals(originalDiary.getDate(), loadedDiary.getDate());
             assertEquals(originalDiary.getTime(), loadedDiary.getTime());
-            assertEquals(originalDiary.getText(), loadedDiary.getText());
-        }
+            assertEquals(originalDiary.getText(), loadedDiary.getText()); 
+        } */
+    }
+    
+    @Test 
+    void testHashSet(){
+
+    DiaryEntry a = new DiaryEntry(1, LocalDate.of(2026, 12, 1), 30, "first");
+    DiaryEntry b = new DiaryEntry(1, LocalDate.of(2026, 12, 1), 30, "first");
+
+    HashSet<DiaryEntry> set = new HashSet<>();
+
+    set.add(a);
+    assertTrue(set.contains(b));
+
     }
 }
