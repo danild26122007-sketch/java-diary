@@ -97,6 +97,26 @@ public class DiaryEntryManagerTest {
 
     set.add(a);
     assertTrue(set.contains(b));
-
     }
+
+    @Test 
+    void sort(){
+
+        ArrayList<DiaryEntry> entries = new ArrayList<>();
+        entries.add(new DiaryEntry(1, LocalDate.of(2026, 12, 6), 30, "first"));
+        entries.add(new DiaryEntry(3, LocalDate.of(2024, 12, 4), 33, "third"));
+        entries.add(new DiaryEntry(2, LocalDate.of(2025, 12, 5), 59, "second"));
+
+        ArrayList<DiaryEntry> sortedEntriesTrue = new ArrayList<>();
+       
+        sortedEntriesTrue.add(new DiaryEntry(1, LocalDate.of(2026, 12, 6), 30, "first"));
+        sortedEntriesTrue.add(new DiaryEntry(2, LocalDate.of(2025, 12, 5), 59, "second"));
+        sortedEntriesTrue.add(new DiaryEntry(3, LocalDate.of(2024, 12, 4), 33, "third"));
+
+
+        ArrayList<DiaryEntry> sortedEntries = DiaryEntryManager.sortedEntriesByDate(entries);
+        assertEquals(sortedEntries, sortedEntriesTrue);
+        }
+
+    
 }

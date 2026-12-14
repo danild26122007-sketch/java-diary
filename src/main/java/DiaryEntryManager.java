@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import java.time.LocalDate;
+import java.util.Comparator;
 
 public class DiaryEntryManager {
 
@@ -146,6 +147,13 @@ public class DiaryEntryManager {
         System.out.println("Entry with ID " + id + " not found.");
     }
 
+    public static ArrayList<DiaryEntry> sortedEntriesByDate(ArrayList <DiaryEntry> entries) {
+
+        ArrayList<DiaryEntry> sortedEntries = new ArrayList<>(entries);
+        sortedEntries.sort(Comparator.comparing(DiaryEntry::getDate).reversed());
+        return sortedEntries;
+    }
+
     public static void main(String[] args) {
 
         Path path = Path.of("diary.txt");
@@ -156,7 +164,7 @@ public class DiaryEntryManager {
             while (isRunningInterface) {
 
                 System.out.print(
-                        "Enter number of function to perform (1 - show Diary, 2 - show all time, 3 - edit entry, 4 - delete entry, 5 - add entry, 0 - exit): ");
+                        "Enter number of function to perform (1 - show Diary, 2 - show all time, 3 - edit entry, 4 - delete entry, 5 - add entry, 6 - sorte entries by date 0 - exit): ");
                 int choice = sc.nextInt();
 
                 switch (choice) {
@@ -181,6 +189,12 @@ public class DiaryEntryManager {
                     case 5:
                         addDiaryEntry(entries, sc);
                         saveDiaryEntrysToFile(entries, path);
+                        break;
+
+                    case 6:
+                        ArrayList<DiaryEntry> sortedEntries = sortedEntriesByDate(entries);
+                        System.out.println("Sorted entries by date: " );
+                        showAllDiaryEntrys(sortedEntries);
                         break;
 
                     case 0:
