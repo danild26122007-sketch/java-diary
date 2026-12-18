@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.nio.file.Path;
 import java.util.HashSet;
+import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -117,6 +118,52 @@ public class DiaryEntryManagerTest {
         ArrayList<DiaryEntry> sortedEntries = DiaryEntryManager.sortedEntriesByDate(entries);
         assertEquals(sortedEntries, sortedEntriesTrue);
         }
+    @Test
+    void filterByDate_threeDates_twoReturns(){
+        ArrayList<DiaryEntry> entries = new ArrayList<>();
+        entries.add(new DiaryEntry(1, LocalDate.of(2026, 12, 6), 30, "first"));
+        entries.add(new DiaryEntry(2, LocalDate.of(2024, 12, 4), 33, "second"));
+        entries.add(new DiaryEntry(3, LocalDate.of(2026, 12, 6), 59, "third"));
 
-    
+        ArrayList<DiaryEntry> entriesFilterResult = new ArrayList<>();
+        entriesFilterResult.add(new DiaryEntry(1, LocalDate.of(2026, 12, 6), 30, "first"));
+        entriesFilterResult.add(new DiaryEntry(3, LocalDate.of(2026, 12, 6), 59, "third"));
+
+        String dateString = "2026-12-06";
+        LocalDate date = LocalDate.parse(dateString);
+        ArrayList<DiaryEntry> entriesByDate = DiaryEntryManager.filterByDate(entries, date);
+
+        assertEquals(entriesByDate, entriesFilterResult);
+    }
+
+    @Test
+    void filterByDate_noEntriesByDate_emptyList(){
+        ArrayList<DiaryEntry> entries = new ArrayList<>();
+        entries.add(new DiaryEntry(1, LocalDate.of(2026, 12, 6), 30, "first"));
+        entries.add(new DiaryEntry(2, LocalDate.of(2024, 12, 4), 33, "second"));
+        entries.add(new DiaryEntry(3, LocalDate.of(2026, 12, 6), 59, "third"));
+
+        String dateString = "2020-12-06";
+        LocalDate date = LocalDate.parse(dateString);
+        ArrayList<DiaryEntry> entriesByDate = DiaryEntryManager.filterByDate(entries, date);
+
+        assertTrue(entriesByDate.isEmpty());
+    }
+
+    @Test 
+    void sumTimeByDate_threeEntries_twoDays(){
+        ArrayList<DiaryEntry> entries = new ArrayList<>();
+        entries.add(new DiaryEntry(1, LocalDate.of(2026, 12, 6), 30, "first"));
+        entries.add(new DiaryEntry(2, LocalDate.of(2024, 12, 4), 33, "second"));
+        entries.add(new DiaryEntry(3, LocalDate.of(2026, 12, 6), 59, "third"));
+
+
+        String dateString = "2026-12-06";
+        LocalDate date = LocalDate.parse(dateString);
+        Map <LocalDate, Integer> timeByDate = DiaryEntryManager.sumTimeByDate(entries);
+        assertEquals(89, timeByDate.get(date));
+        assertEquals(33, timeByDate.get(LocalDate.of(2024, 12, 4)));
+        assertEquals(2, timeByDate.size());
+    }
+
 }

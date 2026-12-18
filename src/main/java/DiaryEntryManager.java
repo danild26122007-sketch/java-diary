@@ -6,6 +6,9 @@ import java.util.List;
 import java.util.Scanner;
 import java.time.LocalDate;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.time.format.DateTimeParseException;
+import java.util.Map;
 
 public class DiaryEntryManager {
 
@@ -154,17 +157,52 @@ public class DiaryEntryManager {
         return sortedEntries;
     }
 
+    public static ArrayList<DiaryEntry> filterByDate(ArrayList<DiaryEntry> entries, LocalDate date){
+        ArrayList<DiaryEntry> entriesInDate = new ArrayList<>();
+
+        for (DiaryEntry entry : entries){
+            if(entry.getDate().equals(date)) {
+                entriesInDate.add(entry);
+            }
+        }
+
+        return entriesInDate;
+    } 
+
+    public static Map<LocalDate, Integer> sumTimeByDate (ArrayList<DiaryEntry> entries){
+        Map<LocalDate, Integer> timeByDate = new HashMap<>();
+        
+        for(DiaryEntry entry : entries){
+                
+                int sumTime = timeByDate.getOrDefault(entry.getDate(), 0) + entry.getTime();
+                timeByDate.put(entry.getDate(), sumTime);
+        }
+        
+        return timeByDate;
+    }
+
     public static void main(String[] args) {
 
         Path path = Path.of("diary.txt");
         ArrayList<DiaryEntry> entries = loadDiaryEntrys(path);
-
+        String dateString;
         try (Scanner sc = new Scanner(System.in)) {
             boolean isRunningInterface = true;
             while (isRunningInterface) {
 
                 System.out.print(
-                        "Enter number of function to perform (1 - show Diary, 2 - show all time, 3 - edit entry, 4 - delete entry, 5 - add entry, 6 - sorte entries by date 0 - exit): ");
+                        """
+                        1 - show Diary 
+                        2 - show all time 
+                        3 - edit entry 
+                        4 - delete entry
+                        5 - add entry 
+                        6 - sorte entries by date
+                        7 - get entry by date 
+                        8 - get sum of time that was spend on selected date
+                        0 - exit 
+                        Enter number of function to perform:""" + " ");
+                        
                 int choice = sc.nextInt();
 
                 switch (choice) {
@@ -195,6 +233,42 @@ public class DiaryEntryManager {
                         ArrayList<DiaryEntry> sortedEntries = sortedEntriesByDate(entries);
                         System.out.println("Sorted entries by date: " );
                         showAllDiaryEntrys(sortedEntries);
+                        break;
+
+                    case 7:
+                        System.out.print("Enter the date (YYYY-MM-DD) for which you want to see entries: ");
+                        
+                        dateString = sc.next();
+                        
+
+                        try{
+                            LocalDate date = LocalDate.parse(dateString);
+                            ArrayList<DiaryEntry> entiesByDate = filterByDate(entries, date);
+                        
+                            if(entiesByDate.isEmpty()){
+                                
+                                System.out.println("No etris for date: " + date);
+                            }
+                            else {
+                                showAllDiaryEntrys(entiesByDate);
+                            }
+
+                        } catch (DateTimeParseException e){
+                            System.out.println("Invalid date format " + dateString);
+                        }
+
+                        break;
+
+                    case 8:
+                        System.out.print("Enter the date (YYYY-MM-DD) for which you want to see spent time: ");
+                        dateString = sc.next();
+                        LocalDate date = LocalDate.parse(dateString);
+                        Map <LocalDate, Integer> timeByDate = sumTimeByDate(entries);
+                       
+                        System.out.println("Sum of all spent time in date: " + date + " is: " + timeByDate.get(date) / 60 + " hours " + timeByDate.get(date) % 60 + " minutes ");
+                       /*  for(Map.Entry <LocalDate, Integer> e : timeByDate.entrySet()){
+                            System.out.println(e.getKey() + " " +  e.getValue());
+                        } */
                         break;
 
                     case 0:
