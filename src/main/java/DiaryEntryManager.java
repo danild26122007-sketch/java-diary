@@ -4,6 +4,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -158,15 +160,19 @@ public class DiaryEntryManager {
     }
 
     public static ArrayList<DiaryEntry> filterByDate(ArrayList<DiaryEntry> entries, LocalDate date){
-        ArrayList<DiaryEntry> entriesInDate = new ArrayList<>();
+        /* ArrayList<DiaryEntry> entriesInDate = new ArrayList<>(); */
 
-        for (DiaryEntry entry : entries){
+        ArrayList<DiaryEntry> entry_ = entries.stream()
+        .filter(entry -> entry.getDate().equals(date))
+        .collect(Collectors.toCollection(ArrayList::new));
+
+       /*  for (DiaryEntry entry : entries){
             if(entry.getDate().equals(date)) {
                 entriesInDate.add(entry);
             }
-        }
+        } */
 
-        return entriesInDate;
+        return entry_;
     } 
 
     public static Map<LocalDate, Integer> sumTimeByDate (ArrayList<DiaryEntry> entries){
