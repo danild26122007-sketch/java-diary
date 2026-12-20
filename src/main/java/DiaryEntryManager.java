@@ -22,11 +22,12 @@ public class DiaryEntryManager {
     }
 
     public static int sumTime(ArrayList<DiaryEntry> entries) {
-        int totalTime = 0;
-        for(DiaryEntry entry : entries) {
-            totalTime += entry.getTime();
-        }
-        return totalTime;
+
+        int result = entries.stream()
+        .mapToInt(DiaryEntry::getTime)
+        .sum();
+        return result;
+
     }
 
     public static void addDiaryEntry(ArrayList<DiaryEntry> entries, Scanner sc) {
@@ -162,7 +163,7 @@ public class DiaryEntryManager {
     public static ArrayList<DiaryEntry> filterByDate(ArrayList<DiaryEntry> entries, LocalDate date){
         /* ArrayList<DiaryEntry> entriesInDate = new ArrayList<>(); */
 
-        ArrayList<DiaryEntry> entry_ = entries.stream()
+        ArrayList<DiaryEntry> result = entries.stream()
         .filter(entry -> entry.getDate().equals(date))
         .collect(Collectors.toCollection(ArrayList::new));
 
@@ -172,7 +173,7 @@ public class DiaryEntryManager {
             }
         } */
 
-        return entry_;
+        return result;
     } 
 
     public static Map<LocalDate, Integer> sumTimeByDate (ArrayList<DiaryEntry> entries){
