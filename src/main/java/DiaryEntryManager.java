@@ -12,6 +12,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.time.format.DateTimeParseException;
 import java.util.Map;
+import java.util.Optional;
 
 public class DiaryEntryManager {
 
@@ -178,6 +179,13 @@ public class DiaryEntryManager {
         
     }
 
+    public static  Optional<Map.Entry<LocalDate, Integer>> maxProductiveDay (Map <LocalDate, Integer> tableDaysTime){
+
+        return 
+        tableDaysTime.entrySet().stream()
+        .max((Map.Entry.comparingByValue()));
+
+    }
     public static void main(String[] args) {
 
         Path path = Path.of("diary.txt");
@@ -197,6 +205,7 @@ public class DiaryEntryManager {
                         6 - sorte entries by date
                         7 - get entry by date 
                         8 - get sum of time that was spend on selected date
+                        9 - show most productive day 
                         0 - exit 
                         Enter number of function to perform:""" + " ");
                         
@@ -267,8 +276,23 @@ public class DiaryEntryManager {
                             System.out.println(e.getKey() + " " +  e.getValue());
                         }  */
                        //Output of dates and time of entries realized with HashMap
-                       
+
                         break;
+                    case 9:
+                        Map <LocalDate, Integer> tableDaysTime = sumTimeByDate(entries);
+                        Optional<Map.Entry<LocalDate, Integer>> maxProdDay = maxProductiveDay(tableDaysTime);
+
+                        if(maxProdDay.isEmpty()){
+                            System.out.println("Max value not found");
+
+                        } else {
+                            Map.Entry<LocalDate, Integer> mapMaxProdDay= maxProdDay.get();
+                            System.out.println(" The most productive day is: " + mapMaxProdDay.getKey() + "\n" + "Time that was spent in this date is: " + mapMaxProdDay.getValue() / 60 + " hours " + mapMaxProdDay.getValue() % 60 + " minutes ") ;
+                            
+                        }
+        
+                        break;
+                        
 
                     case 0:
                         saveDiaryEntrysToFile(entries, path);
