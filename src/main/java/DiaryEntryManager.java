@@ -4,6 +4,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.time.LocalDate;
@@ -161,31 +162,20 @@ public class DiaryEntryManager {
     }
 
     public static ArrayList<DiaryEntry> filterByDate(ArrayList<DiaryEntry> entries, LocalDate date){
-        /* ArrayList<DiaryEntry> entriesInDate = new ArrayList<>(); */
 
         ArrayList<DiaryEntry> result = entries.stream()
         .filter(entry -> entry.getDate().equals(date))
         .collect(Collectors.toCollection(ArrayList::new));
-
-       /*  for (DiaryEntry entry : entries){
-            if(entry.getDate().equals(date)) {
-                entriesInDate.add(entry);
-            }
-        } */
-
+        
         return result;
     } 
 
     public static Map<LocalDate, Integer> sumTimeByDate (ArrayList<DiaryEntry> entries){
-        Map<LocalDate, Integer> timeByDate = new HashMap<>();
+    
+        return
+        entries.stream()
+       .collect(Collectors.groupingBy(DiaryEntry::getDate, HashMap::new ,Collectors.summingInt(DiaryEntry::getTime)));
         
-        for(DiaryEntry entry : entries){
-                
-                int sumTime = timeByDate.getOrDefault(entry.getDate(), 0) + entry.getTime();
-                timeByDate.put(entry.getDate(), sumTime);
-        }
-        
-        return timeByDate;
     }
 
     public static void main(String[] args) {
@@ -273,9 +263,11 @@ public class DiaryEntryManager {
                         Map <LocalDate, Integer> timeByDate = sumTimeByDate(entries);
                        
                         System.out.println("Sum of all spent time in date: " + date + " is: " + timeByDate.get(date) / 60 + " hours " + timeByDate.get(date) % 60 + " minutes ");
-                       /*  for(Map.Entry <LocalDate, Integer> e : timeByDate.entrySet()){
+/*                         for(Map.Entry <LocalDate, Integer> e : timeByDate.entrySet()){
                             System.out.println(e.getKey() + " " +  e.getValue());
-                        } */
+                        }  */
+                       //Output of dates and time of entries realized with HashMap
+                       
                         break;
 
                     case 0:
