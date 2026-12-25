@@ -186,10 +186,27 @@ public class DiaryEntryManager {
         .max((Map.Entry.comparingByValue()));
 
     }
+
+/*     public static int streakOfDays(ArrayList<DiaryEntry> entries, int streak){
+        
+        entries.stream()
+        
+
+        return streak;
+    }
+
+    public static int readStreak(Path pathStreak){
+        int streak;
+
+        return streak;
+    } */
+    
     public static void main(String[] args) {
 
-        Path path = Path.of("diary.txt");
-        ArrayList<DiaryEntry> entries = loadDiaryEntrys(path);
+        Path pathDiary = Path.of("diary.txt");
+        Path pathStreak = Path.of("streak.txt");
+        /* int streak = readStreak(pathStreak); */
+        ArrayList<DiaryEntry> entries = loadDiaryEntrys(pathDiary);
         String dateString;
         try (Scanner sc = new Scanner(System.in)) {
             boolean isRunningInterface = true;
@@ -222,17 +239,17 @@ public class DiaryEntryManager {
 
                     case 3:
                         editEntry(entries, sc);
-                        saveDiaryEntrysToFile(entries, path);
+                        saveDiaryEntrysToFile(entries, pathDiary);
                         break;
 
                     case 4:
                         deleteEntry(entries, sc);
-                        saveDiaryEntrysToFile(entries, path);
+                        saveDiaryEntrysToFile(entries, pathDiary);
                         break;
 
                     case 5:
                         addDiaryEntry(entries, sc);
-                        saveDiaryEntrysToFile(entries, path);
+                        saveDiaryEntrysToFile(entries, pathDiary);
                         break;
 
                     case 6:
@@ -270,8 +287,14 @@ public class DiaryEntryManager {
                         dateString = sc.next();
                         LocalDate date = LocalDate.parse(dateString);
                         Map <LocalDate, Integer> timeByDate = sumTimeByDate(entries);
-                       
-                        System.out.println("Sum of all spent time in date: " + date + " is: " + timeByDate.get(date) / 60 + " hours " + timeByDate.get(date) % 60 + " minutes ");
+                        
+                        Optional <Integer> dateOptional = Optional.ofNullable(timeByDate.get(date));
+
+                        dateOptional.ifPresentOrElse(
+                            minutes -> System.out.println("Sum of all spent time in date: " + date + " is: " + minutes / 60 + " hours " + minutes % 60 + " minutes "),
+                            () ->  System.out.println("No info of spent time on this date")
+                        );
+
 /*                         for(Map.Entry <LocalDate, Integer> e : timeByDate.entrySet()){
                             System.out.println(e.getKey() + " " +  e.getValue());
                         }  */
@@ -292,10 +315,9 @@ public class DiaryEntryManager {
                         }
         
                         break;
-                        
-
+                    
                     case 0:
-                        saveDiaryEntrysToFile(entries, path);
+                        saveDiaryEntrysToFile(entries, pathDiary);
                         System.out.println("Exit...");
                         isRunningInterface = false;
                         break;

@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -165,5 +166,31 @@ public class DiaryEntryManagerTest {
         assertEquals(33, timeByDate.get(LocalDate.of(2024, 12, 4)));
         assertEquals(2, timeByDate.size());
     }
+    @Test
+    void maxProductiveDay_threeEntries_maxTimeEntry(){
+        ArrayList<DiaryEntry> entries = new ArrayList<>();
+        entries.add(new DiaryEntry(1, LocalDate.of(2026, 12, 6), 30, "first"));
+        entries.add(new DiaryEntry(2, LocalDate.of(2024, 12, 4), 33, "second"));
+        entries.add(new DiaryEntry(3, LocalDate.of(2026, 12, 6), 59, "third"));
 
+        Map <LocalDate, Integer> tableDaysTime = DiaryEntryManager.sumTimeByDate(entries);
+
+        Optional<Map.Entry<LocalDate, Integer>> maxProdDay = DiaryEntryManager.maxProductiveDay(tableDaysTime);
+
+        assertTrue(maxProdDay.isPresent());
+
+        Map.Entry<LocalDate, Integer> mapMaxProdDay= maxProdDay.get();
+        Map.Entry<LocalDate, Integer> expected = Map.entry(LocalDate.of(2026, 12, 6), 89);      
+        assertEquals(mapMaxProdDay, expected);
+
+    }
+    @Test
+     void maxProductiveDay_emptyList_emptyOptional(){
+        ArrayList<DiaryEntry> entries = new ArrayList<>();
+        
+         Map <LocalDate, Integer> tableDaysTime = DiaryEntryManager.sumTimeByDate(entries);
+
+        Optional<Map.Entry<LocalDate, Integer>> maxProdDay = DiaryEntryManager.maxProductiveDay(tableDaysTime);
+        assertTrue(maxProdDay.isEmpty());
+     }
 }
